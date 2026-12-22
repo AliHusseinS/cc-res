@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: https:; connect-src 'self' https://uok-research-integrity-api.uok-physplan.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>لوحة التحكم والمراقبة | منظومة رصانة البحوث - جامعة الكوفة</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js" integrity="sha384-YB/DdIkloKoRpclWB8bNcYXWakt57USgtQPDzvnIDHYU0lasD5eWlXVo1S4ODukY" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="cp-config.js?v=20261222a"></script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      height: 7px;
+      width: 7px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 6px;
+    }
+    .tab-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- شاشة تسجيل الدخول -->
+  <div id="view-login" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950">
+    <div class="w-full max-w-md bg-slate-900/90 border border-slate-700/70 rounded-3xl p-7 sm:p-8 shadow-2xl backdrop-blur-xl text-white">
+      <div class="flex flex-col items-center text-center mb-6">
+        <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 text-2xl mb-3 shadow-inner">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h1 class="text-xl font-extrabold tracking-tight">لوحة التحكم المركزية</h1>
+        <p class="text-xs text-slate-400 mt-1">مراقبة منظومة تدقيق رصانة البحوث — جامعة الكوفة</p>
+        <span class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-emerald-300 border border-slate-700 font-mono">
+          <i class="fa-solid fa-lock text-[10px]"></i> cp.physplan.com
+        </span>
+      </div>
+
+      <form id="admin-login-form" method="get" class="space-y-4">
+        <div>
+          <label for="input-username" class="block text-xs font-bold text-slate-300 mb-1.5">اسم المستخدم</label>
+          <div class="relative">
+            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">
+              <i class="fa-solid fa-user-shield"></i>
+            </span>
+            <input type="text" id="input-username" autocomplete="username" required placeholder="أدخل اسم المستخدم" class="w-full bg-slate-800/80 border border-slate-700 rounded-xl pr-10 pl-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+          </div>
+        </div>
+
+        <div>
+          <label for="input-password" class="block text-xs font-bold text-slate-300 mb-1.5">كلمة المرور</label>
+          <div class="relative">
+            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">
+              <i class="fa-solid fa-key"></i>
+            </span>
+            <input type="password" id="input-password" autocomplete="current-password" required placeholder="أدخل كلمة المرور" class="w-full bg-slate-800/80 border border-slate-700 rounded-xl pr-10 pl-10 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+            <button type="button" id="btn-toggle-pass" aria-label="إظهار أو إخفاء كلمة المرور" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-sm">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="login-error-box" class="hidden rounded-xl bg-rose-500/15 border border-rose-500/40 px-3.5 py-2.5 text-xs font-bold text-rose-200 flex items-center gap-2">
+          <i class="fa-solid fa-circle-exclamation text-rose-400"></i>
+          <span id="login-error-text"></span>
+        </div>
+
+        <button type="submit" id="btn-login-submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-950/50 transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span>تسجيل الدخول</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- لوحة التحكم الرئيسية -->
+  <div id="view-dashboard" class="hidden min-h-screen flex flex-col">
+    <!-- الشريط العلوي -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 text-emerald-400 flex items-center justify-center text-lg shadow">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">لوحة المراقبة والتحكم المركزية</h1>
+            <p class="text-[11px] text-slate-500 font-semibold">منظومة تدقيق رصانة البحوث — جامعة الكوفة</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <span id="admin-user-badge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
+            <i class="fa-solid fa-user-check text-emerald-600"></i>
+            <span id="admin-username-label">admin</span>
+          </span>
+          <button type="button" id="btn-refresh-all" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition">
+            <i id="refresh-icon" class="fa-solid fa-rotate"></i>
+            <span class="hidden sm:inline">تحديث</span>
+          </button>
+          <button type="button" id="btn-logout" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span class="hidden sm:inline">خروج</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- أزرار التبويبات -->
+      <div class="border-t border-slate-100 bg-slate-50/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto custom-scroll">
+          <button type="button" data-tab="overview" class="tab-btn active shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-200/70 transition">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>نظرة عامة والكليات</span>
+          </button>
+          <button type="button" data-tab="logins" class="tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-200/70 transition">
+            <i class="fa-solid fa-key"></i>
+            <span>تسجيلات الدخول</span>
+          </button>
+          <button type="button" data-tab="logs" class="tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-200/70 transition">
+            <i class="fa-solid fa-list-check"></i>
+            <span>سجل الحركات والعمليات</span>
+          </button>
+          <button type="button" data-tab="reports" class="tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-200/70 transition">
+            <i class="fa-solid fa-file-lines"></i>
+            <span>المحاضر والبحوث</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+      <!-- تبويب 1: نظرة عامة -->
+      <section id="panel-overview" class="space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500">إجمالي المحاضر المصدّرة</span>
+              <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center"><i class="fa-solid fa-folder-open"></i></span>
+            </div>
+            <div id="kpi-reports" class="text-2xl font-black text-slate-900 mt-2">0</div>
+            <div id="kpi-active-colleges" class="text-[11px] font-semibold text-slate-500 mt-1">0 كلية نشطة</div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500">إجمالي البحوث المدققة</span>
+              <span class="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center"><i class="fa-solid fa-book-open"></i></span>
+            </div>
+            <div id="kpi-research" class="text-2xl font-black text-slate-900 mt-2">0</div>
+            <div id="kpi-scopus" class="text-[11px] font-semibold text-emerald-700 mt-1">0 ضمن سكوباس</div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500">تسجيلات الدخول الناجحة</span>
+              <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center"><i class="fa-solid fa-right-to-bracket"></i></span>
+            </div>
+            <div id="kpi-logins" class="text-2xl font-black text-slate-900 mt-2">0</div>
+            <div id="kpi-logins-24h" class="text-[11px] font-semibold text-indigo-700 mt-1">0 خلال آخر 24 ساعة</div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500">إجمالي الحركات المسجلة</span>
+              <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center"><i class="fa-solid fa-wave-square"></i></span>
+            </div>
+            <div id="kpi-logs" class="text-2xl font-black text-slate-900 mt-2">0</div>
+            <div id="kpi-failed-24h" class="text-[11px] font-semibold text-rose-600 mt-1">0 محاولة فاشلة (24س)</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- جدول الكليات -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+              <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-building-columns text-emerald-600"></i>
+                <span>نشاط الكليات في المنظومة</span>
+              </h2>
+              <span id="colleges-count-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">0 كلية</span>
+            </div>
+            <div class="overflow-x-auto max-h-[440px] custom-scroll">
+              <table class="w-full text-right text-xs">
+                <thead class="bg-slate-50 text-slate-600 font-bold sticky top-0">
+                  <tr>
+                    <th class="py-2.5 px-4">الكلية</th>
+                    <th class="py-2.5 px-3 text-center">المحاضر</th>
+                    <th class="py-2.5 px-3 text-center">البحوث</th>
+                    <th class="py-2.5 px-3 text-center">الدخول</th>
+                    <th class="py-2.5 px-3 text-center">إجراء</th>
+                  </tr>
+                </thead>
+                <tbody id="overview-colleges-tbody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- آخر الحركات -->
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+              <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-clock-rotate-left text-sky-600"></i>
+                <span>أحدث الحركات المباشرة</span>
+              </h2>
+            </div>
+            <div id="overview-recent-logs" class="divide-y divide-slate-100 max-h-[440px] overflow-y-auto custom-scroll"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- تبويب 2: تسجيلات الدخول -->
+      <section id="panel-logins" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center gap-3">
+          <select id="logins-filter-college" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="all">جميع الكليات</option>
+          </select>
+          <select id="logins-filter-status" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="all">جميع الحالات</option>
+            <option value="success">ناجح فقط</option>
+            <option value="failed">فاشل فقط</option>
+          </select>
+          <input type="text" id="logins-search" placeholder="بحث باسم الكلية أو IP أو التفاصيل..." class="flex-1 min-w-[200px] bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <button type="button" id="btn-logins-apply" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">تصفية</button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto custom-scroll">
+            <table class="w-full text-right text-xs">
+              <thead class="bg-slate-900 text-white font-bold">
+                <tr>
+                  <th class="py-3 px-4">الوقت والتاريخ</th>
+                  <th class="py-3 px-4">العملية</th>
+                  <th class="py-3 px-4">الكلية / الحساب</th>
+                  <th class="py-3 px-3 text-center">الحالة</th>
+                  <th class="py-3 px-4">عنوان IP</th>
+                  <th class="py-3 px-4">التفاصيل</th>
+                </tr>
+              </thead>
+              <tbody id="logins-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+          <div class="px-4 py-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+            <span id="logins-pagination-info">0 سجل</span>
+            <div class="flex items-center gap-2">
+              <button type="button" id="btn-logins-prev" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold disabled:opacity-40">السابق</button>
+              <button type="button" id="btn-logins-next" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold disabled:opacity-40">التالي</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- تبويب 3: سجل الحركات والعمليات -->
+      <section id="panel-logs" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center gap-3">
+          <select id="logs-filter-action" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="all">جميع العمليات</option>
+            <option value="login">تسجيل دخول</option>
+            <option value="logout">تسجيل خروج</option>
+            <option value="save_report">حفظ / تصدير محضر</option>
+            <option value="get_records">استعراض المحاضر</option>
+            <option value="scopus_lookup">فحص سكوباس</option>
+            <option value="verify_college_code">فتح الأرشيف</option>
+            <option value="verify_settings">دخول الإعدادات</option>
+            <option value="admin_login">دخول لوحة التحكم</option>
+          </select>
+          <select id="logs-filter-college" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="all">جميع الكليات</option>
+          </select>
+          <select id="logs-filter-status" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="all">جميع الحالات</option>
+            <option value="success">ناجح</option>
+            <option value="failed">فاشل</option>
+          </select>
+          <input type="text" id="logs-search" placeholder="بحث في الحركات، المجلات، أرقام المحاضر..." class="flex-1 min-w-[200px] bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <button type="button" id="btn-logs-apply" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">تصفية</button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto custom-scroll">
+            <table class="w-full text-right text-xs">
+              <thead class="bg-slate-900 text-white font-bold">
+                <tr>
+                  <th class="py-3 px-4">الوقت والتاريخ</th>
+                  <th class="py-3 px-4">العملية</th>
+                  <th class="py-3 px-4">الكلية / المستخدم</th>
+                  <th class="py-3 px-3 text-center">الحالة</th>
+                  <th class="py-3 px-4">IP</th>
+                  <th class="py-3 px-4">التفاصيل</th>
+                </tr>
+              </thead>
+              <tbody id="logs-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+          <div class="px-4 py-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+            <span id="logs-pagination-info">0 سجل</span>
+            <div class="flex items-center gap-2">
+              <button type="button" id="btn-logs-prev" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold disabled:opacity-40">السابق</button>
+              <button type="button" id="btn-logs-next" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold disabled:opacity-40">التالي</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- تبويب 4: المحاضر والبحوث -->
+      <section id="panel-reports" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center gap-3">
+          <select id="reports-filter-college" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="all">جميع الكليات</option>
+          </select>
+          <input type="text" id="reports-search" placeholder="بحث برقم المحضر أو القسم أو اسم الباحث..." class="flex-1 min-w-[220px] bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <button type="button" id="btn-reports-apply" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">بحث</button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto custom-scroll">
+            <table class="w-full text-right text-xs">
+              <thead class="bg-slate-900 text-white font-bold">
+                <tr>
+                  <th class="py-3 px-4">رقم المحضر</th>
+                  <th class="py-3 px-4">الكلية</th>
+                  <th class="py-3 px-4">القسم</th>
+                  <th class="py-3 px-3 text-center">عدد البحوث</th>
+                  <th class="py-3 px-4">آخر تحديث</th>
+                  <th class="py-3 px-4 text-center">معاينة</th>
+                </tr>
+              </thead>
+              <tbody id="reports-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+          <div class="px-4 py-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+            <span id="reports-pagination-info">0 محضر</span>
+            <div class="flex items-center gap-2">
+              <button type="button" id="btn-reports-prev" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold disabled:opacity-40">السابق</button>
+              <button type="button" id="btn-reports-next" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold disabled:opacity-40">التالي</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- نافذة معاينة تفاصيل المحضر وبحوثه -->
+  <div id="modal-report-detail" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-6xl max-h-[90vh] flex flex-col overflow-hidden border border-slate-200">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between gap-4">
+        <div>
+          <h3 id="modal-report-title" class="text-base font-extrabold">تفاصيل المحضر</h3>
+          <p id="modal-report-subtitle" class="text-xs text-slate-300 mt-0.5"></p>
+        </div>
+        <button type="button" id="btn-close-report-modal" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="flex-1 overflow-auto p-4 sm:p-6 custom-scroll">
+        <div id="modal-report-loading" class="py-12 text-center text-slate-500 text-sm font-bold hidden">
+          <i class="fa-solid fa-circle-notch fa-spin text-emerald-600 text-xl mb-2"></i>
+          <div>جاري تحميل بحوث المحضر...</div>
+        </div>
+        <div id="modal-report-table-wrap" class="overflow-x-auto">
+          <table class="w-full text-right text-xs border border-slate-200 rounded-xl overflow-hidden">
+            <thead class="bg-slate-100 text-slate-700 font-bold">
+              <tr>
+                <th class="py-2.5 px-3 text-center">ت</th>
+                <th class="py-2.5 px-3">عنوان البحث</th>
+                <th class="py-2.5 px-3">اسم الباحث</th>
+                <th class="py-2.5 px-3">المجلة / الصنف</th>
+                <th class="py-2.5 px-3">دار النشر</th>
+                <th class="py-2.5 px-3 text-center">CiteScore</th>
+                <th class="py-2.5 px-3 text-center">تغطية سكوباس</th>
+                <th class="py-2.5 px-3 text-center">تاريخ النشر</th>
+                <th class="py-2.5 px-3 text-center">الرابط</th>
+              </tr>
+            </thead>
+            <tbody id="modal-report-items-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js?v=20261222a" defer></script>
+</body>
+</html>
