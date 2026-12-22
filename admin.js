@@ -3,8 +3,13 @@
 
   const API_URL = (window.UOK_CP_CONFIG && window.UOK_CP_CONFIG.apiUrl) || "https://uok-research-integrity-api.uok-physplan.workers.dev";
 
+  const AUTO_REFRESH_MS = 10000;
+
   const state = {
     username: "",
+    isLoggedIn: false,
+    isRefreshing: false,
+    autoRefreshTimer: null,
     activeTab: "overview",
     colleges: [],
     logins: { offset: 0, limit: 50, total: 0 },
@@ -81,16 +86,38 @@
     return { status: res.status, data };
   }
 
+  function startAutoRefresh() {
+    stopAutoRefresh();
+    state.autoRefreshTimer = setInterval(() => {
+      if (!state.isLoggedIn || state.isRefreshing) return;
+      if (document.visibilityState !== "visible") return;
+      const modal = document.getElementById("modal-report-detail");
+      if (modal && !modal.classList.contains("hidden")) return;
+      refreshCurrentTab(true);
+    }, AUTO_REFRESH_MS);
+  }
+
+  function stopAutoRefresh() {
+    if (state.autoRefreshTimer) {
+      clearInterval(state.autoRefreshTimer);
+      state.autoRefreshTimer = null;
+    }
+  }
+
   function showLoginView() {
+    state.isLoggedIn = false;
+    stopAutoRefresh();
     document.getElementById("view-dashboard").classList.add("hidden");
     document.getElementById("view-login").classList.remove("hidden");
   }
 
   function showDashboardView() {
+    state.isLoggedIn = true;
     document.getElementById("view-login").classList.add("hidden");
     document.getElementById("view-dashboard").classList.remove("hidden");
     const lbl = document.getElementById("admin-username-label");
     if (lbl) lbl.textContent = state.username || "admin";
+    startAutoRefresh();
   }
 
   function populateCollegeSelects(colleges) {
@@ -365,15 +392,18 @@
     else if (tab === "reports") loadReports();
   }
 
-  async function refreshCurrentTab() {
+  async function refreshCurrentTab(silent) {
+    if (state.isRefreshing) return;
+    state.isRefreshing = true;
     const icon = document.getElementById("refresh-icon");
-    if (icon) icon.classList.add("fa-spin");
+    if (icon && !silent) icon.classList.add("fa-spin");
     try {
       if (state.activeTab === "overview") await loadOverview();
       else if (state.activeTab === "logins") await loadLogins();
       else if (state.activeTab === "logs") await loadLogs();
       else if (state.activeTab === "reports") await loadReports();
     } finally {
+      state.isRefreshing = false;
       if (icon) icon.classList.remove("fa-spin");
     }
   }
@@ -422,7 +452,13 @@
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
-    document.getElementById("btn-refresh-all").addEventListener("click", refreshCurrentTab);
+    document.getElementById("btn-refresh-all").addEventListener("click", () => refreshCurrentTab(false));
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && state.isLoggedIn && !state.isRefreshing) {
+        refreshCurrentTab(true);
+      }
+    });
 
     document.getElementById("btn-logout").addEventListener("click", async () => {
       await apiPost({ action: "admin_logout" });
